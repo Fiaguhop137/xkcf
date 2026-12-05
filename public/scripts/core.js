@@ -2,9 +2,9 @@ import * as firebase from "./firebase.js";
 import * as stories from "./stories.js";
 let body;
 let passwordInput;
-let backButtons = [];
-let nextButtons = [];
-let currentIndex = 0;
+let backButtons=[];
+let nextButtons=[];
+let currentIndex=0;
 export async function init(){
     console.log("Initializing...");
     body=document.getElementById("body");
@@ -99,7 +99,9 @@ export async function loadPosts(){
     `;
     const postButton=document.getElementById("postButton");
     const refreshButton=document.getElementById("refreshButton");
+    const postInput=document.getElementById("post");
     postButton.addEventListener("click",post);
+    postInput.addEventListener("keydown",async(event)=>{if(event.key==="Enter"&&event.ctrlKey){post();}});
     refreshButton.addEventListener("click",async()=>{
         const page=await firebase.getReadable("posts");
         displayPosts(page.items,page.nextCursor);
