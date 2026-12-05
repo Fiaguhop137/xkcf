@@ -100,8 +100,11 @@ export async function loadPosts(){
     const postButton=document.getElementById("postButton");
     const refreshButton=document.getElementById("refreshButton");
     const postInput=document.getElementById("post");
+    const usernameInput=document.getElementById("username");
+    if(localStorage.getItem("xkcf_username")){usernameInput.value=localStorage.getItem("xkcf_username");};
     postButton.addEventListener("click",post);
     postInput.addEventListener("keydown",async(event)=>{if(event.key==="Enter"&&event.ctrlKey){post();}});
+    usernameInput.addEventListener("keydown",async(event)=>{if(event.key==="Enter"&&event.ctrlKey){post();}});
     refreshButton.addEventListener("click",async()=>{
         const page=await firebase.getReadable("posts");
         displayPosts(page.items,page.nextCursor);
@@ -143,6 +146,7 @@ export async function loadSubmitStoryForm(){
 export async function post(){
     const postInput=document.getElementById("post");
     const usernameInput=document.getElementById("username");
+    localStorage.setItem("xkcf_username",usernameInput.value);
     const username=usernameInput.value.trim()||"Anonymous";
     const content=postInput.value;
     if(content===""){
