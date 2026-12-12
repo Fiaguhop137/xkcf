@@ -32,3 +32,4 @@
  - 1f89a-2026.11.22-14.41.30-0500: now keeps you logged in if your already logged in
  - 1f89a-2026.11.22-16.25.01-0500: added dev.py for easy story approval
  - 1f89a-2026.12.05-17.37.11-0500: adressing all bugs and non-features: WAIFU(working as intended fuck you)
+ - 1f89a-2026.12.11-21.45.07-0500: added garbage collector

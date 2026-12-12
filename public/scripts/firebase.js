@@ -1,5 +1,5 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {initializeFirestore,doc,collection,getDoc,getDocs,addDoc,updateDoc,serverTimestamp,query,orderBy,limit,startAfter,documentId} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {initializeFirestore,doc,collection,getDoc,getDocs,addDoc,updateDoc,deleteDoc,serverTimestamp,query,orderBy,limit,startAfter,documentId} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyB3JQaanI_jrkMBj7AcNblkyW2Zrg7qZWk",authDomain:"xkcf-db-1f89a.firebaseapp.com",projectId:"xkcf-db-1f89a",storageBucket:"xkcf-db-1f89a.firebasestorage.app",messagingSenderId:"410642698460",appId:"1:410642698460:web:366bc5adde0a74872d6419",measurementId:"G-ZSQEBPPN75"};
 
@@ -22,6 +22,22 @@ export async function write(path,data){
 };
 export async function update(path,data){
     await updateDoc(doc(database,path),data);
+};
+export async function removeExpiredOldestPost(){
+    const snapshot=await getDocs(query(collection(database,"posts"),orderBy("createdAt","asc"),limit(1)));
+    if(snapshot.empty){return false;};
+    const oldest=snapshot.docs[0];
+    const createdAt=oldest.data().createdAt;
+    if(!createdAt||typeof createdAt.toDate!=="function"){
+        throw new Error("The oldest post has no valid creation timestamp.");
+    };
+    const cutoff=new Date();
+    cutoff.setFullYear(cutoff.getFullYear()-1);
+    if(createdAt.toDate()<cutoff){
+        await deleteDoc(oldest.ref);
+        return true;
+    };
+    return false;
 };
 export async function getReadable(path,pageSize=20,cursor=null){
     const constraints=[orderBy("createdAt","desc"),orderBy(documentId()),limit(pageSize)];
